@@ -1,0 +1,12 @@
+{
+  "n_days": 356,
+  "n_total": 2130169,
+  "n_classified": 941252,
+  "classification_fraction": 0.44186728846396695,
+  "n_photoelectron": 295382,
+  "n_nonphotoelectron": 645870,
+  "photoelectron_rate": 0.313818191090165,
+  "old_model_prediction_minus1": 1188917,
+  "agreement_with_old_model_on_classified": 0.93304343576428,
+  "filters": "quality==2 & binning==1 & PA valid & valid_frac(26ch)>=0.8"
+}

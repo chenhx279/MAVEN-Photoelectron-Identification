@@ -1,0 +1,143 @@
+{
+  "name": "MAVEN SWEA 光电子 26 能道训练集",
+  "version": "1.0",
+  "created_at": "2026-12-14T13:36:42+08:00",
+  "seed": 42,
+  "source": {
+    "file": "实验数据与说明/SWEA_training.h5",
+    "sha256": "c3f7eb8ee052e9a4d0cc635970f190be24c567639d03e253b7fda3eca8c57f8e",
+    "bytes": 7526816,
+    "samples": 28529,
+    "energy_channels": 64,
+    "stored_transform": "abs(log10(direction-mean differential energy flux))"
+  },
+  "selection": {
+    "energy_range_eV": [
+      10.0,
+      200.0
+    ],
+    "n_channels": 26,
+    "channel_index_0based": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52
+    ],
+    "energy_eV_descending": [
+      199.0509,
+      177.1566,
+      157.6706,
+      140.3279,
+      124.8927,
+      111.1554,
+      98.929,
+      88.0475,
+      78.3628,
+      69.7435,
+      62.0721,
+      55.2446,
+      49.1681,
+      43.7599,
+      38.9466,
+      34.6627,
+      30.8501,
+      27.4568,
+      24.4367,
+      21.7488,
+      19.3566,
+      17.2275,
+      15.3326,
+      13.6461,
+      12.1451,
+      10.8092
+    ],
+    "note": "columns follow the original descending energy order"
+  },
+  "dedup": {
+    "before": 28529,
+    "after": 25990,
+    "removed": 2539,
+    "key": "exact equality on the 26 channels, NaN positions included"
+  },
+  "validity": {
+    "rule": "fraction of finite values among the 26 channels >= 0.80",
+    "all_rows_pass": true,
+    "min_valid_channels": 21
+  },
+  "split": {
+    "fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "stratified_by": "label",
+    "train": {
+      "n": 18192,
+      "photoelectron": 7827,
+      "non_photoelectron": 10365,
+      "photoelectron_ratio": 0.4302,
+      "mean_valid_channels": 25.663
+    },
+    "val": {
+      "n": 3899,
+      "photoelectron": 1678,
+      "non_photoelectron": 2221,
+      "photoelectron_ratio": 0.4304,
+      "mean_valid_channels": 25.655
+    },
+    "test": {
+      "n": 3899,
+      "photoelectron": 1677,
+      "non_photoelectron": 2222,
+      "photoelectron_ratio": 0.4301,
+      "mean_valid_channels": 25.687
+    }
+  },
+  "missing": {
+    "nan_total": 8696,
+    "nan_fraction": 0.0129,
+    "rows_with_any_nan": 4919
+  },
+  "outputs": [
+    {
+      "file": "dataset/swea26_seed42.npz",
+      "bytes": 2321702,
+      "sha256": "cd9877071fcd0d427f005916afa3667830166a083f9c165b9edae856f8ad89e2"
+    },
+    {
+      "file": "dataset/swea26_seed42.csv",
+      "bytes": 6603434,
+      "sha256": "eb204d9e2f1d5a4aa4dcefa238d2b8e8994fb69d6fd7b9a7b69bbc5e4f883329"
+    }
+  ],
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.5.4",
+    "h5py": "3.14.0",
+    "scikit_learn": "1.9.1",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "usage_note": "NaN 保留；插补与标准化必须在训练折内拟合（train_median 已给出）。"
+}

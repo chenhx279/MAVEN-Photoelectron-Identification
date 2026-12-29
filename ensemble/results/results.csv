@@ -1,0 +1,8 @@
+method,val_macro_f1,test_macro_f1,test_accuracy,test_photo_precision,test_photo_recall,fit_seconds,val_in_sample
+MLP,0.9956,0.9958,0.9959,0.9976,0.9928,2.0,no
+HGB,0.9963,0.9961,0.9962,0.9976,0.9934,0.5,no
+SVM,0.9945,0.9982,0.9982,0.9994,0.9964,2.0,no
+HardVote,0.9958,0.9976,0.9977,0.9982,0.9964,0.0,no
+SoftVote(equal),0.9956,0.9982,0.9982,0.9988,0.997,0.0,no
+SoftVote(weighted),0.9963,0.9961,0.9962,0.9976,0.9934,0.0,yes
+Stacking(LR),0.9956,0.9979,0.9979,0.9988,0.9964,0.0,cv

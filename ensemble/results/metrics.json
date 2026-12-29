@@ -1,0 +1,329 @@
+{
+  "protocol": "bases fit on train; SVM grid, weights and meta selected on val; test evaluated once",
+  "mlp_params": {
+    "hidden_layer_sizes": [
+      64
+    ],
+    "alpha": 0.0001,
+    "learning_rate_init": 0.003
+  },
+  "hgb_params": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 15,
+    "random_state": 42
+  },
+  "svm_grid": [
+    {
+      "C": 10,
+      "gamma": 0.1,
+      "val_macro_f1": 0.9945,
+      "fit_seconds": 2.0
+    },
+    {
+      "C": 10,
+      "gamma": "scale",
+      "val_macro_f1": 0.994,
+      "fit_seconds": 2.1
+    },
+    {
+      "C": 1,
+      "gamma": 0.1,
+      "val_macro_f1": 0.9937,
+      "fit_seconds": 3.0
+    },
+    {
+      "C": 1,
+      "gamma": "scale",
+      "val_macro_f1": 0.9911,
+      "fit_seconds": 4.0
+    }
+  ],
+  "svm_best": {
+    "C": 10,
+    "gamma": 0.1
+  },
+  "methods": {
+    "MLP": {
+      "val": {
+        "macro_f1": 0.9956,
+        "accuracy": 0.9956,
+        "photoelectron_precision": 0.9946,
+        "photoelectron_recall": 0.9952,
+        "confusion_matrix": [
+          [
+            2212,
+            9
+          ],
+          [
+            8,
+            1670
+          ]
+        ]
+      },
+      "test": {
+        "macro_f1": 0.9958,
+        "accuracy": 0.9959,
+        "photoelectron_precision": 0.9976,
+        "photoelectron_recall": 0.9928,
+        "confusion_matrix": [
+          [
+            2218,
+            4
+          ],
+          [
+            12,
+            1665
+          ]
+        ]
+      },
+      "fit_seconds": 2.0
+    },
+    "HGB": {
+      "val": {
+        "macro_f1": 0.9963,
+        "accuracy": 0.9964,
+        "photoelectron_precision": 0.997,
+        "photoelectron_recall": 0.9946,
+        "confusion_matrix": [
+          [
+            2216,
+            5
+          ],
+          [
+            9,
+            1669
+          ]
+        ]
+      },
+      "test": {
+        "macro_f1": 0.9961,
+        "accuracy": 0.9962,
+        "photoelectron_precision": 0.9976,
+        "photoelectron_recall": 0.9934,
+        "confusion_matrix": [
+          [
+            2218,
+            4
+          ],
+          [
+            11,
+            1666
+          ]
+        ]
+      },
+      "fit_seconds": 0.5
+    },
+    "SVM": {
+      "val": {
+        "macro_f1": 0.9945,
+        "accuracy": 0.9946,
+        "photoelectron_precision": 0.9934,
+        "photoelectron_recall": 0.994,
+        "confusion_matrix": [
+          [
+            2210,
+            11
+          ],
+          [
+            10,
+            1668
+          ]
+        ]
+      },
+      "test": {
+        "macro_f1": 0.9982,
+        "accuracy": 0.9982,
+        "photoelectron_precision": 0.9994,
+        "photoelectron_recall": 0.9964,
+        "confusion_matrix": [
+          [
+            2221,
+            1
+          ],
+          [
+            6,
+            1671
+          ]
+        ]
+      },
+      "fit_seconds": 2.0
+    },
+    "HardVote": {
+      "val": {
+        "macro_f1": 0.9958,
+        "accuracy": 0.9959,
+        "photoelectron_precision": 0.9952,
+        "photoelectron_recall": 0.9952,
+        "confusion_matrix": [
+          [
+            2213,
+            8
+          ],
+          [
+            8,
+            1670
+          ]
+        ]
+      },
+      "test": {
+        "macro_f1": 0.9976,
+        "accuracy": 0.9977,
+        "photoelectron_precision": 0.9982,
+        "photoelectron_recall": 0.9964,
+        "confusion_matrix": [
+          [
+            2219,
+            3
+          ],
+          [
+            6,
+            1671
+          ]
+        ]
+      },
+      "fit_seconds": 0.0
+    },
+    "SoftVote(equal)": {
+      "val": {
+        "macro_f1": 0.9956,
+        "accuracy": 0.9956,
+        "photoelectron_precision": 0.9952,
+        "photoelectron_recall": 0.9946,
+        "confusion_matrix": [
+          [
+            2213,
+            8
+          ],
+          [
+            9,
+            1669
+          ]
+        ]
+      },
+      "test": {
+        "macro_f1": 0.9982,
+        "accuracy": 0.9982,
+        "photoelectron_precision": 0.9988,
+        "photoelectron_recall": 0.997,
+        "confusion_matrix": [
+          [
+            2220,
+            2
+          ],
+          [
+            5,
+            1672
+          ]
+        ]
+      },
+      "fit_seconds": 0.0
+    },
+    "SoftVote(weighted)": {
+      "val": {
+        "macro_f1": 0.9963,
+        "accuracy": 0.9964,
+        "photoelectron_precision": 0.997,
+        "photoelectron_recall": 0.9946,
+        "confusion_matrix": [
+          [
+            2216,
+            5
+          ],
+          [
+            9,
+            1669
+          ]
+        ]
+      },
+      "test": {
+        "macro_f1": 0.9961,
+        "accuracy": 0.9962,
+        "photoelectron_precision": 0.9976,
+        "photoelectron_recall": 0.9934,
+        "confusion_matrix": [
+          [
+            2218,
+            4
+          ],
+          [
+            11,
+            1666
+          ]
+        ]
+      },
+      "fit_seconds": 0.0,
+      "weights": {
+        "MLP": 0.0,
+        "HGB": 1.0,
+        "SVM": 0.0
+      },
+      "note": "weights selected on val -> val score is optimistic"
+    },
+    "Stacking(LR)": {
+      "val": {
+        "macro_f1": 0.9956,
+        "accuracy": 0.9956,
+        "photoelectron_precision": 0.9952,
+        "photoelectron_recall": 0.9946,
+        "confusion_matrix": [
+          [
+            2213,
+            8
+          ],
+          [
+            9,
+            1669
+          ]
+        ]
+      },
+      "test": {
+        "macro_f1": 0.9979,
+        "accuracy": 0.9979,
+        "photoelectron_precision": 0.9988,
+        "photoelectron_recall": 0.9964,
+        "confusion_matrix": [
+          [
+            2220,
+            2
+          ],
+          [
+            6,
+            1671
+          ]
+        ]
+      },
+      "fit_seconds": 0.0,
+      "coef": {
+        "MLP": 3.8080676934988125,
+        "HGB": 3.959898098884101,
+        "SVM": 3.417074696526231
+      },
+      "note": "meta trained on val; val score is 5-fold CV"
+    }
+  },
+  "soft_weights": {
+    "MLP": 0.0,
+    "HGB": 1.0,
+    "SVM": 0.0
+  },
+  "stacking_coef": {
+    "MLP": 3.8080676934988125,
+    "HGB": 3.959898098884101,
+    "SVM": 3.417074696526231
+  },
+  "diversity_test": {
+    "pairwise_disagreement": {
+      "MLP-HGB": 0.0044,
+      "MLP-SVM": 0.0028,
+      "HGB-SVM": 0.0026
+    },
+    "all_three_wrong": 5,
+    "at_least_one_correct": 3894,
+    "n_test": 3899
+  },
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "task": "MAVEN SWEA photoelectron binary classification",
+  "dataset": "swea26_seed42.npz (25,990 deduplicated spectra, 26 channels 199.05-10.81 eV, 70/15/15 stratified split, seed=42)",
+  "features": "26 energy channels (already |log10 J|, no further log)",
+  "preprocessing": "SimpleImputer(median, fitted on train fold) -> StandardScaler",
+  "model": "sklearn.svm.SVC(kernel='rbf')",
+  "selected_params": {
+    "C": 10.0,
+    "gamma": "0.1"
+  },
+  "model_selection": "4-combination grid evaluated on validation Macro-F1; refit on train+val",
+  "test_metrics": {
+    "accuracy": 0.9982046678635548,
+    "macro_f1": 0.9981684882132791,
+    "precision_photoelectron": 0.998805256869773,
+    "recall_photoelectron": 0.9970184853905785,
+    "f1_photoelectron": 0.9979110713219934,
+    "precision_nonphotoelectron": 0.9977528089887641,
+    "recall_nonphotoelectron": 0.9990999099909991,
+    "f1_nonphotoelectron": 0.9984259051045649,
+    "tn": 2220,
+    "fp": 2,
+    "fn": 5,
+    "tp": 1672
+  },
+  "random_state": 42,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "scikit_learn": "1.10.0",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "notes": [
+    "Training spectra are direction-averaged while 2017 inference spectra are single-direction (~0 deg PA), a domain shift.",
+    "The test set was used only once for the final reported metrics."
+  ]
+}

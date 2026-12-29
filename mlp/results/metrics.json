@@ -1,0 +1,76 @@
+{
+  "model": "MLPClassifier",
+  "params": {
+    "hidden_layer_sizes": [
+      64
+    ],
+    "alpha": 0.0001,
+    "learning_rate_init": 0.003,
+    "fixed_params": {
+      "activation": "relu",
+      "solver": "adam",
+      "batch_size": 256,
+      "max_iter": 400,
+      "early_stopping": true,
+      "validation_fraction": 0.1,
+      "n_iter_no_change": 20,
+      "tol": 0.0001
+    },
+    "seed": 42
+  },
+  "selection": {
+    "criterion": "highest val Macro-F1 on a train-only fit",
+    "val_macro_f1": 0.9956,
+    "val_accuracy": 0.9956
+  },
+  "trained_on": "train+val",
+  "n_train": 22091,
+  "n_test": 3899,
+  "fit_seconds": 2.2,
+  "test": {
+    "accuracy": 0.9969,
+    "macro_f1": 0.9969,
+    "photoelectron_precision": 0.9964,
+    "photoelectron_recall": 0.9964,
+    "photoelectron_f1": 0.9964,
+    "confusion_matrix": [
+      [
+        2216,
+        6
+      ],
+      [
+        6,
+        1671
+      ]
+    ],
+    "n": 3899
+  },
+  "reference_train_only": {
+    "trained_on": "train",
+    "n_train": 18192,
+    "test": {
+      "accuracy": 0.9959,
+      "macro_f1": 0.9958,
+      "photoelectron_precision": 0.9976,
+      "photoelectron_recall": 0.9928,
+      "photoelectron_f1": 0.9952,
+      "confusion_matrix": [
+        [
+          2218,
+          4
+        ],
+        [
+          12,
+          1665
+        ]
+      ],
+      "n": 3899
+    }
+  },
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}

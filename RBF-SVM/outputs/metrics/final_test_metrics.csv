@@ -1,0 +1,2 @@
+﻿model,selection_metric,selected_params,C,gamma,fit_on,n_train,n_test,accuracy,macro_f1,precision_photoelectron,recall_photoelectron,f1_photoelectron,precision_nonphotoelectron,recall_nonphotoelectron,f1_nonphotoelectron,tn,fp,fn,tp,fit_seconds,n_support_vectors
+RBF-SVM,val Macro-F1,"C=10, gamma=0.1",10.0,0.1,train+val,22091,3899,0.9982046678635548,0.9981684882132791,0.998805256869773,0.9970184853905785,0.9979110713219934,0.9977528089887641,0.9990999099909991,0.9984259051045649,2220,2,5,1672,0.4,486
